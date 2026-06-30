@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTrack Pro · Beginner Version</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Chart.js for the graph -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== MAIN APP ===== -->
+    <div class="app" id="appContainer">
+
+        <!-- ===== AUTH (LOGIN/REGISTER) ===== -->
+        <div class="auth-container active-auth" id="authContainer">
+            <div class="auth-box" id="loginBox">
+                <h2>Welcome Back</h2>
+                <p>Login to FinTrack Pro</p>
+                <div class="auth-error" id="loginError">Invalid username or password</div>
+                <input type="text" id="loginUsername" placeholder="Username">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button class="auth-btn" id="loginBtn">Login</button>
+                <div class="switch-link" id="switchToRegister">Don't have an account? Register here</div>
+            </div>
+            <div class="auth-box" id="registerBox" style="display:none;">
+                <h2>Create Account</h2>
+                <p>Join FinTrack Pro</p>
+                <div class="auth-error" id="registerError">Username already exists</div>
+                <input type="text" id="registerUsername" placeholder="Choose a Username">
+                <input type="password" id="registerPassword" placeholder="Password">
+                <button class="auth-btn" id="registerBtn">Register</button>
+                <div class="switch-link" id="switchToLogin">Already have an account? Login here</div>
+            </div>
+        </div>
+
+        <!-- ===== SIDEBAR ===== -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-chart-pie"></i>
+                <h1>FinTrack <span>Pro</span></h1>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="active-nav" data-page="dashboard"><i class="fas fa-th-large"></i> Dashboard</button>
+                <button data-page="settings"><i class="fas fa-sliders-h"></i> Settings</button>
+                <button data-page="addTransaction"><i class="fas fa-plus-circle"></i> Add Transaction</button>
+            </nav>
+            <div class="sidebar-footer">
+                <i class="fas fa-shield-alt"></i> v2.0
+            </div>
+        </div>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <div class="main-content" id="mainContent">
+
+            <!-- ===== HEADER ===== -->
+            <header class="main-header">
+                <span class="page-title" id="pageTitle">Dashboard</span>
+                <div class="header-actions">
+                    <button class="theme-toggle-btn" id="themeToggleBtn">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                        <span id="themeLabel">Dark</span>
+                    </button>
+                    <div class="header-user">
+                        <div class="username-badge"><i class="fas fa-user-circle"></i> <span id="headerUsername">Moksh</span></div>
+                        <button class="logout-btn-header" id="logoutBtnHeader"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ===== PAGES ===== -->
+            <div class="page-container">
+
+                <!-- ===== DASHBOARD PAGE ===== -->
+                <div id="page-dashboard" class="page active-page">
+                    <!-- Stats Cards -->
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="label"><i class="fas fa-wallet"></i> Current Balance</div>
+                            <div class="value" id="balanceDisplay">$0.00</div>
+                            <div class="sub">as of today</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label"><i class="fas fa-arrow-up"></i> Total Income</div>
+                            <div class="value" id="incomeDisplay">$0.00</div>
+                            <div class="sub">this month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label"><i class="fas fa-arrow-down"></i> Total Expense</div>
+                            <div class="value" id="expenseDisplay">$0.00</div>
+                            <div class="sub">this month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label"><i class="fas fa-exchange-alt"></i> Total Transactions</div>
+                            <div class="value" id="countDisplay">0</div>
+                            <div class="sub">all time</div>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="chart-area">
+                        <div class="chart-header">
+                            <span><i class="fas fa-chart-bar" style="margin-right:8px;"></i>Cash Flow Analysis</span>
+                            <span style="color:#52718f; font-size:13px;" id="chartSubtext">Income vs Expenses</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="cashFlowChart"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <span><span class="legend-dot income-dot"></span> Income</span>
+                            <span><span class="legend-dot expense-dot"></span> Expense</span>
+                        </div>
+                    </div>
+
+                    <!-- Transactions -->
+                    <div class="transaction-section">
+                        <div class="transaction-toolbar">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input id="searchInput" placeholder="Search transactions...">
+                            </div>
+                            <div class="filter-btn" id="filterTypeBtn">
+                                <i class="fas fa-filter"></i> <span id="filterLabel">All Types</span>
+                            </div>
+                            <button class="add-btn" id="dashboardAddBtn">
+                                <i class="fas fa-plus"></i> Add Transaction
+                            </button>
+                        </div>
+                        <table class="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th>DATE</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>CATEGORY</th>
+                                    <th>AMOUNT</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionBody">
+                                <!-- Transactions will be inserted here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ===== SETTINGS PAGE ===== -->
+                <div id="page-settings" class="page">
+                    <div class="settings-panel">
+                        <h3><i class="fas fa-cog" style="margin-right:10px;"></i>Profile Details</h3>
+                        <div class="settings-group">
+                            <div class="settings-row">
+                                <span class="label">Full Name</span>
+                                <span class="value" id="settingsUsername">Moksh</span>
+                            </div>
+                            <div class="settings-row">
+                                <span class="label">Primary Currency</span>
+                                <span class="value">
+                                    <select class="currency-selector" id="currencySelector">
+                                        <option value="$">USD ($)</option>
+                                        <option value="€">EUR (€)</option>
+                                        <option value="£">GBP (£)</option>
+                                        <option value="¥">JPY (¥)</option>
+                                        <option value="₹">INR (₹)</option>
+                                        <option value="₿">BTC (₿)</option>
+                                    </select>
+                                </span>
+                            </div>
+                            <div style="margin-top:14px;">
+                                <button class="save-btn" id="saveSettingsBtn">Save Changes</button>
+                            </div>
+                        </div>
+                        <div class="settings-group">
+                            <div class="settings-row">
+                                <span class="label"><i class="fas fa-moon" style="margin-right:10px;"></i>Dark Mode</span>
+                                <div class="toggle-dark" id="darkToggle">
+                                    <div class="dot"></div>
+                                </div>
+                            </div>
+                            <div class="settings-row">
+                                <span class="label">Reset All Data</span>
+                                <button class="reset-btn" id="resetDataBtn">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== ADD TRANSACTION PAGE ===== -->
+                <div id="page-addTransaction" class="page">
+                    <div class="add-form">
+                        <h3 style="margin-bottom:20px;"><i class="fas fa-plus-circle" style="margin-right:10px;"></i>Add Transaction</h3>
+                        <div class="field">
+                            <label>Type</label>
+                            <div class="type-toggle" id="typeToggle">
+                                <span class="type-option active-type" data-type="expense">Expense</span>
+                                <span class="type-option" data-type="income">Income</span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Description</label>
+                            <input id="txDescription" placeholder="e.g. Amazon, Salary, Coffee">
+                        </div>
+                        <div class="field">
+                            <label>Amount</label>
+                            <input id="txAmount" placeholder="0.00" type="number" step="0.01">
+                        </div>
+                        <div class="field">
+                            <label>Date</label>
+                            <input id="txDate" type="date" value="2026-06-28">
+                        </div>
+                        <div class="field">
+                            <label>Category</label>
+                            <select id="txCategory">
+                                <!-- Categories will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <button class="save-transaction" id="saveTxBtn">Save Transaction</button>
+                    </div>
+                </div>
+
+            </div><!-- /page-container -->
+        </div><!-- /main-content -->
+    </div><!-- /app -->
+
+   <script src="script.js"></script>
+
+</body>
+</html>
